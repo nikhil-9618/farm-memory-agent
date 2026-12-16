@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: farm-memory-agent-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: HINDSIGHT_BASE_URL
+        value: https://api.hindsight.ai
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ADMIN_SEED_TOKEN
+        sync: false
